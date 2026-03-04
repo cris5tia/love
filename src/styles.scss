@@ -1,0 +1,41 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cream: #faf7f2;
+  --ink: #1a1612;
+  --rose: #c9836a;
+  --rose-light: #e8b8a4;
+  --gold: #b8935a;
+  --gold-light: #d4b896;
+  --muted: #8a7d72;
+  --card-bg: rgba(255, 253, 248, 0.92);
+  --border: rgba(184, 147, 90, 0.2);
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--rose-light);
+  color: var(--ink);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-light);
+  border-radius: 2px;
+}

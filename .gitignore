@@ -1,0 +1,14 @@
+# Node
+node_modules/
+npm-debug.log
+
+# Angular
+dist/
+.angular/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store

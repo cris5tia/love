@@ -1,0 +1,110 @@
+<app-particles></app-particles>
+
+<!-- INTRO SCREEN -->
+<div class="screen intro-screen" *ngIf="screen === 'intro'" @fadeSlide>
+  <div class="intro-content">
+    <div class="ornament top-ornament">✦ · ✦ · ✦</div>
+    <p class="label">para ti,</p>
+    <h1 class="title">
+      <em>¿Cuánto</em><br>me conoces?
+    </h1>
+    <div class="divider">
+      <span class="line"></span>
+      <span class="heart">♡</span>
+      <span class="line"></span>
+    </div>
+    <p class="subtitle">
+      {{ questions.length }} preguntas · Solo hay una respuesta correcta<br>
+    </p>
+    <button class="btn-primary" (click)="startQuiz()">
+      Empezar <span class="btn-arrow">→</span>
+    </button>
+    <div class="ornament bottom-ornament">◦ ◦ ◦</div>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div class="screen quiz-screen" *ngIf="screen === 'quiz'" @fadeSlide>
+  <div class="quiz-container">
+
+    <!-- Progress -->
+    <div class="progress-area">
+      <div class="progress-dots">
+        <span
+          *ngFor="let q of questions; let i = index"
+          class="dot"
+          [class.active]="i === currentIndex"
+          [class.done]="i < currentIndex"
+          [class.correct]="answeredCorrectly[i] === true"
+          [class.wrong]="answeredCorrectly[i] === false">
+        </span>
+      </div>
+      <span class="progress-label">{{ currentIndex + 1 }} / {{ questions.length }}</span>
+    </div>
+
+    <!-- Question card -->
+    <div class="question-card" [@pulse]="pulseState" *ngIf="current" @fadeSlide>
+      <div class="question-emoji">{{ current.emoji }}</div>
+      <h2 class="question-text">{{ current.question }}</h2>
+
+      <!-- Options -->
+      <div class="options-grid" @optionAnim>
+        <button
+          *ngFor="let opt of current.options; let i = index"
+          class="option-btn"
+          [class]="getOptionClass(i)"
+          (click)="selectOption(i)">
+          <span class="option-letter">{{ ['A','B','C','D'][i] }}</span>
+          <span class="option-text">{{ opt }}</span>
+          <span class="option-check" *ngIf="isAnswered && i === current.correctIndex">✓</span>
+          <span class="option-x" *ngIf="isAnswered && i === selectedOption && i !== current.correctIndex">✗</span>
+        </button>
+      </div>
+
+      <!-- Explanation -->
+      <div class="explanation" *ngIf="showExplanation" @fadeSlide>
+        <p>{{ current.explanation }}</p>
+      </div>
+
+      <button class="btn-next" (click)="next()" *ngIf="isAnswered" @fadeSlide>
+        {{ currentIndex < questions.length - 1 ? 'Siguiente →' : 'Ver resultado →' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div class="screen result-screen" *ngIf="screen === 'result'" @fadeSlide>
+  <div class="result-container">
+    <div class="ornament">✦ · ✦ · ✦</div>
+
+    <div class="score-circle" @scoreReveal>
+      <span class="score-number">{{ score }}</span>
+      <span class="score-sep">/</span>
+      <span class="score-total">{{ questions.length }}</span>
+    </div>
+
+    <h2 class="result-title">{{ scoreResult.emoji }} {{ scoreResult.title }}</h2>
+    <p class="result-message">{{ scoreResult.message }}</p>
+
+    <div class="divider">
+      <span class="line"></span>
+      <span class="heart">♡</span>
+      <span class="line"></span>
+    </div>
+
+    <!-- Answer recap -->
+    <div class="recap">
+      <div
+        *ngFor="let q of questions; let i = index"
+        class="recap-item"
+        [class.recap-correct]="answeredCorrectly[i]"
+        [class.recap-wrong]="!answeredCorrectly[i]">
+        <span class="recap-icon">{{ answeredCorrectly[i] ? '♡' : '◦' }}</span>
+        <span class="recap-q">{{ q.question }}</span>
+      </div>
+    </div>
+
+    <button class="btn-secondary" (click)="restart()">Intentar de nuevo ↩</button>
+  </div>
+</div>
